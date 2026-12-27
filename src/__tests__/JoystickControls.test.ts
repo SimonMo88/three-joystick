@@ -251,6 +251,28 @@ describe('JoystickControls', () => {
       expect(callback).toHaveBeenCalledWith(null);
     });
 
+    it('ends a drag on window blur and accepts a new pointer', () => {
+      const { scene, canvas, controls } = createControls();
+      const callback = vi.fn();
+
+      pointerDown(canvas, 500, 400);
+      pointerMove(520, 400);
+      controls.update(callback);
+      expect(callback.mock.calls[0]?.[0].moveX).toBe(20);
+
+      window.dispatchEvent(new Event('blur'));
+      controls.update(callback);
+
+      expect(callback).toHaveBeenLastCalledWith(null);
+      expect(controls.interactionHasBegun).toBe(false);
+      expect(scene.children).toHaveLength(0);
+
+      pointerDown(canvas, 300, 400, { pointerId: 2 });
+      pointerMove(330, 400, { pointerId: 2 });
+      controls.update(callback);
+      expect(callback.mock.calls[2]?.[0].moveX).toBe(30);
+    });
+
     it('disposes the geometry and material of both meshes', () => {
       const { scene, canvas } = createControls();
 

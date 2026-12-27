@@ -464,6 +464,7 @@ export class JoystickControls {
     window.addEventListener('pointermove', this.handlePointerMove as EventListener);
     window.addEventListener('pointerup', this.handlePointerEnd as EventListener);
     window.addEventListener('pointercancel', this.handlePointerEnd as EventListener);
+    window.addEventListener('blur', this.onEnd);
 
     /**
      * Stops the browser claiming the gesture for scrolling or
@@ -491,6 +492,7 @@ export class JoystickControls {
     window.removeEventListener('pointermove', this.handlePointerMove as EventListener);
     window.removeEventListener('pointerup', this.handlePointerEnd as EventListener);
     window.removeEventListener('pointercancel', this.handlePointerEnd as EventListener);
+    window.removeEventListener('blur', this.onEnd);
 
     if (this.domElement && this.previousTouchAction !== null) {
       this.domElement.style.touchAction = this.previousTouchAction;
